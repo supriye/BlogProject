@@ -1,0 +1,50 @@
+﻿@model BlogProject.Models.Posts
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container my-5 min-vh-100">
+    <div class="card shadow-sm p-4 mb-4">
+        <h2 class="card-title fw-bold mb-2">@Model.Title</h2>
+        <p class="mb-1"><strong>By:</strong> @Model.User?.UserName</p>
+        <p class="text-muted"><small>@Model.CreatedAt.ToString("g")</small></p>
+        <hr />
+        <div class="post-content">
+            @Html.Raw(Model.Content)
+        </div>
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4">
+        <h3 class="fw-bold mb-3">Comments</h3>
+        @if (Model.Comments != null && Model.Comments.Any())
+        {
+            <ul class="list-group mb-3">
+                @foreach (var comment in Model.Comments)
+                {
+                    <li class="list-group-item">
+                        <strong>@comment.User?.UserName:</strong> @comment.Text
+                        <br />
+                        <small class="text-muted">@comment.CreatedAt.ToString("g")</small>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">No comments yet.</p>
+        }
+
+        @if (User.Identity.IsAuthenticated)
+        {
+            <form asp-controller="Comments" asp-action="Create" method="post">
+                <input type="hidden" name="PostId" value="@Model.Id" />
+                <div class="mb-3">
+                    <textarea name="text" class="form-control" placeholder="Write a comment..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-chat-left-text me-1"></i> Add Comment
+                </button>
+            </form>
+        }
+    </div>
+</div>

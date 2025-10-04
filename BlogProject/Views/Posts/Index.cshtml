@@ -1,0 +1,60 @@
+﻿@model IEnumerable<BlogProject.Models.Posts>
+@{
+    ViewData["Title"] = "Posts";
+}
+
+<div class="container my-5 min-vh-100">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">@ViewData["Title"]</h2>
+        <a class="btn btn-success" asp-action="Create">
+            <i class="bi bi-plus-circle me-1"></i> Create New Post
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Created At</th>
+                        <th style="width:180px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-3 text-muted">
+                                No posts found.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var post in Model)
+                        {
+                            <tr>
+                                <td>@post.Title</td>
+                                <td>@post.User?.UserName</td>
+                                <td>@post.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@post.Id" class="btn btn-sm btn-info me-1" title="View">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@post.Id" class="btn btn-sm btn-warning me-1" title="Edit">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@post.Id" class="btn btn-sm btn-danger" title="Delete">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

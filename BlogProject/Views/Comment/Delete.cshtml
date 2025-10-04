@@ -1,0 +1,23 @@
+﻿@model BlogProject.Models.Comment
+@{
+    ViewData["Title"] = "Delete Comment";
+}
+
+<h2>Delete Comment</h2>
+
+<div class="alert alert-warning">
+    <p>Are you sure you want to delete this comment?</p>
+</div>
+
+<div class="mb-3">
+    <p><strong>Post:</strong> @Model.Post?.Title</p>
+    <p><strong>Comment:</strong> @Model.Post</p>
+    <p><small>By @Model.User?.UserName on @Model.CreatedAt.ToString("g")</small></p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="PostId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-controller="Posts" asp-action="Details" asp-route-id="@Model.PostId" class="btn btn-secondary">Cancel</a>
+</form>

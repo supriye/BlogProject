@@ -1,0 +1,33 @@
+﻿@model BlogProject.Models.Tag
+@{
+    ViewData["Title"] = "Edit Tag";
+}
+
+<div class="container my-5 min-vh-100">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <h3 class="card-title text-center mb-4">@ViewData["Title"]</h3>
+
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter tag name" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <button type="submit" class="btn btn-warning w-45">
+                            <i class="bi bi-pencil-square me-1"></i> Update
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary w-45 text-center">
+                            <i class="bi bi-x-circle me-1"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

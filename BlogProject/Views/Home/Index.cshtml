@@ -1,0 +1,91 @@
+﻿@model IEnumerable<BlogProject.Models.Posts>
+
+@{
+    ViewData["Title"] = "Home";
+    var currentPage = ViewBag.CurrentPage as int? ?? 1;
+    var totalPages = ViewBag.TotalPages as int? ?? 1;
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-10 offset-md-1 mb-36rem" style="color:#e0e0e0;">
+            <h2 class="mb-4 text-center">📖 Latest Blog Posts</h2>
+            <hr class="mb-4" />
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info text-center shadow-sm">
+                    <i class="bi bi-info-circle"></i>
+                    No posts found. <a asp-controller="Posts" asp-action="Create" class="alert-link">Create one now</a>.
+                </div>
+            }
+            else
+            {
+                @foreach (var post in Model)
+                {
+                    <div class="card mb-4 blog-card bg-card">
+                        <div class="card-body">
+                            <h4 class="card-title">@post.Title</h4>
+                            <p class="text-muted mb-2" style="color:#e0e0e0 !important;">
+                                <i class="bi bi-person-circle"></i>
+                                <strong>@post.User?.UserName</strong> &middot;
+                                <i class="bi bi-calendar-event"></i> @post.CreatedAt.ToString("MMMM dd, yyyy")
+                            </p>
+                            <p class="card-text">
+                                @(post.Content.Length > 150
+                                                        ? post.Content.Substring(0, 150) + "..."
+                                                        : post.Content)
+                    </p>
+
+                            <!-- ✅ Categories -->
+                    @if (post.PostCategories?.Any() == true)
+                            {
+                                <p>
+                                    <i class="bi bi-folder"></i>
+                                    @string.Join(" ", post.PostCategories.Select(pc => $"<span class='badge bg-info text-dark me-1'>{pc.Category?.Name}</span>"))
+                                </p>
+                            }
+
+                            <!-- ✅ Tags -->
+                            @if (post.PostTags?.Any() == true)
+                            {
+                                <p>
+                                    <i class="bi bi-tags"></i>
+                                    @string.Join(" ", post.PostTags.Select(pt => $"<span class='badge bg-secondary me-1'>{pt.Tag?.Name}</span>"))
+                                </p>
+                            }
+
+                            <a asp-controller="Posts" asp-action="Details" asp-route-id="@post.Id" class="btn btn-sm btn-outline-primary">
+                                Read More <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+
+            <!-- Pagination -->
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(currentPage - 1)">
+                            <i class="bi bi-chevron-left"></i> Previous
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <li class="page-item @(i == currentPage ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                        </li>
+                    }
+
+                    <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(currentPage + 1)">
+                            Next <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
